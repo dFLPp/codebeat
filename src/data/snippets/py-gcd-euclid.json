@@ -1,0 +1,11 @@
+{
+  "id": "py-gcd-euclid",
+  "lang": "python",
+  "topics": [
+    "math",
+    "number-theory"
+  ],
+  "difficulty": 1,
+  "title": "Euclidean GCD and LCM",
+  "code": "def gcd(a, b):\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b\n    return a\n\n\ndef lcm(a, b):\n    if a == 0 or b == 0:\n        return 0\n    return abs(a * b) // gcd(a, b)"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "java-bfs-queue",
+  "lang": "java",
+  "topics": [
+    "graph",
+    "bfs",
+    "queue"
+  ],
+  "difficulty": 4,
+  "title": "Breadth-First Search (Adjacency List)",
+  "code": "void bfs(List<List<Integer>> graph, int start) {\n    boolean[] visited = new boolean[graph.size()];\n    Deque<Integer> queue = new ArrayDeque<>();\n    queue.add(start);\n    visited[start] = true;\n    while (!queue.isEmpty()) {\n        int node = queue.poll();\n        for (int next : graph.get(node)) {\n            if (!visited[next]) {\n                visited[next] = true;\n                queue.add(next);\n            }\n        }\n    }\n}"
+}

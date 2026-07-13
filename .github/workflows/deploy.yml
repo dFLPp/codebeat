@@ -1,0 +1,74 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The minimum Pages needs: read the code, write the site, prove who we are.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. Never cancel one mid-flight — a half-published site is
+# worse than a slightly stale one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Where the site will be served from. A project site lives under
+      # /<repo>/, a user/org site (<owner>.github.io) at the domain root. This
+      # is DERIVED, never hardcoded: fork it, rename it, move it — the build
+      # still points at its own assets, with no source change.
+      - name: Resolve the Pages base path
+        id: base
+        run: |
+          repo='${{ github.event.repository.name }}'
+          owner='${{ github.repository_owner }}'
+          if [ "$repo" = "${owner}.github.io" ]; then
+            echo "path=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/${repo}/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        run: pnpm build
+        env:
+          VITE_BASE: ${{ steps.base.outputs.path }}
+
+      # Any unknown path under the site should still boot the app rather than
+      # show GitHub's 404 — the app is a single page and owns its own screens.
+      - name: SPA fallback
+        run: cp dist/index.html dist/404.html
+
+      # Jekyll would otherwise swallow files and folders starting with "_".
+      - name: Disable Jekyll
+        run: touch dist/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

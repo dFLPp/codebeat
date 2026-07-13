@@ -1,0 +1,11 @@
+{
+  "id": "js-clamp",
+  "lang": "javascript",
+  "topics": [
+    "math",
+    "functions"
+  ],
+  "difficulty": 1,
+  "title": "Clamp a number",
+  "code": "function clamp(n, lo, hi) {\n  return Math.min(Math.max(n, lo), hi);\n}\n\nconsole.log(clamp(15, 0, 10));"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "py-queue-two-stacks",
+  "lang": "python",
+  "topics": [
+    "queue",
+    "stack"
+  ],
+  "difficulty": 2,
+  "title": "Queue Using Two Stacks",
+  "code": "class Queue:\n    def __init__(self):\n        self.in_stack = []\n        self.out_stack = []\n\n    def enqueue(self, item):\n        self.in_stack.append(item)\n\n    def dequeue(self):\n        if not self.out_stack:\n            while self.in_stack:\n                self.out_stack.append(self.in_stack.pop())\n        if not self.out_stack:\n            raise IndexError(\"dequeue from empty queue\")\n        return self.out_stack.pop()"
+}

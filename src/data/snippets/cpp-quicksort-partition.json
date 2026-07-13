@@ -1,0 +1,11 @@
+{
+  "id": "cpp-quicksort-partition",
+  "lang": "cpp",
+  "topics": [
+    "sorting",
+    "quicksort"
+  ],
+  "difficulty": 4,
+  "title": "Quicksort with Lomuto Partition",
+  "code": "#include <utility>\n\nint partition(int arr[], int low, int high) {\n    int pivot = arr[high];\n    int i = low - 1;\n    for (int j = low; j < high; j++) {\n        if (arr[j] <= pivot) {\n            i++;\n            std::swap(arr[i], arr[j]);\n        }\n    }\n    std::swap(arr[i + 1], arr[high]);\n    return i + 1;\n}\n\nvoid quicksort(int arr[], int low, int high) {\n    if (low < high) {\n        int pi = partition(arr, low, high);\n        quicksort(arr, low, pi - 1);\n        quicksort(arr, pi + 1, high);\n    }\n}"
+}

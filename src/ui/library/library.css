@@ -1,0 +1,536 @@
+/*
+ * Library screen (music + problems tabs). Uses the app's CSS custom properties
+ * so it tracks the active theme; panel radius is the app-wide 8px.
+ */
+
+.library {
+  /* The body never scrolls (game rule) — each screen is its own scroll
+     container (same pattern as .learn/.settings). */
+  height: 100%;
+  overflow-y: auto;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: var(--cb-fg);
+}
+
+.lib-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.lib-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.lib-tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  background: var(--cb-panel-bg-subtle);
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.lib-tab {
+  border: none;
+  background: transparent;
+  color: var(--cb-fg-muted);
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.lib-tab[aria-selected='true'] {
+  background: var(--cb-accent);
+  color: var(--cb-accent-contrast);
+}
+
+/* The tier every Play button in the library will use. It lives in the header,
+   above both tabs, because it belongs to the run you are about to start — not
+   to the half (music or problem) you happen to be browsing. */
+.lib-difficulty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.lib-difficulty-label {
+  font-size: 0.85rem;
+  color: var(--cb-fg-muted);
+}
+
+/* ---- Music tab ---- */
+
+.lib-add-row {
+  margin-bottom: 12px;
+}
+
+.lib-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 64px 16px;
+  text-align: center;
+}
+
+.lib-add-cta,
+.lib-add-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px dashed var(--cb-border);
+  background: var(--cb-panel-bg);
+}
+
+.lib-add-cta {
+  flex-direction: column;
+  padding: 32px 40px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-color: var(--cb-accent);
+}
+
+.lib-add-compact {
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.lib-add-cta span,
+.lib-add-compact span {
+  pointer-events: none;
+}
+
+.lib-add-hint {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--cb-fg-muted);
+}
+
+/*
+ * The label IS the button. The native <input type=file> widget renders as
+ * "Choose File | no file chosen" — one wide box the browser centres as a whole,
+ * which pushes its little button left of centre and is what made the CTA look
+ * misaligned. So the input is taken out of the layout entirely (clipped, not
+ * `display: none` — that would drop it from the a11y tree and from the tab
+ * order) and the label paints the focus ring on its behalf.
+ */
+.lib-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.lib-add-cta:hover,
+.lib-add-compact:hover {
+  border-color: var(--cb-accent);
+  background: var(--cb-panel-bg-subtle);
+}
+
+.lib-add-cta:focus-within,
+.lib-add-compact:focus-within {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 2px;
+}
+
+.lib-add-cta:has(.lib-file-input:disabled),
+.lib-add-compact:has(.lib-file-input:disabled) {
+  opacity: 0.5;
+  cursor: progress;
+}
+
+.lib-privacy {
+  margin: 0;
+  color: var(--cb-fg-faint);
+  font-size: 0.85rem;
+}
+
+.lib-status {
+  min-height: 20px;
+  margin: 8px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cb-fg-muted);
+}
+
+.lib-error {
+  color: var(--cb-danger);
+}
+
+.lib-progress {
+  width: 200px;
+  height: 8px;
+}
+
+.lib-track-grid,
+.lib-problem-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.lib-track-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  background: var(--cb-panel-bg);
+}
+
+.lib-art {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+}
+
+.lib-track-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lib-track-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lib-track-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-rename-button {
+  border: none;
+  background: transparent;
+  color: var(--cb-fg-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.lib-rename-button:hover {
+  color: var(--cb-accent);
+}
+
+.lib-rename-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  padding: 3px 6px;
+  border: 1px solid var(--cb-accent);
+  border-radius: 4px;
+  background: var(--cb-bg);
+  color: var(--cb-fg);
+}
+
+.lib-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lib-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cb-panel-bg-subtle);
+  color: var(--cb-fg-muted);
+  border: 1px solid var(--cb-border);
+}
+
+.lib-track-actions,
+.lib-problem-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lib-track-actions button,
+.lib-problem-actions button {
+  font: inherit;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--cb-border);
+  background: var(--cb-panel-bg-subtle);
+  color: var(--cb-fg);
+  cursor: pointer;
+}
+
+.lib-action-primary {
+  background: var(--cb-accent) !important;
+  color: var(--cb-accent-contrast) !important;
+  border-color: var(--cb-accent) !important;
+}
+
+.lib-action-danger:hover {
+  border-color: var(--cb-danger);
+  color: var(--cb-danger);
+}
+
+.lib-footprint {
+  margin: 20px 0 0;
+  color: var(--cb-fg-faint);
+  font-size: 0.85rem;
+}
+
+/* ---- Problems tab ---- */
+
+.lib-problems {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/*
+ * The problems tab used to open with everything at once: two chip rows, a
+ * slider, and a six-row code form — before a single problem was visible. The
+ * music tab opens with music. So the controls fold away: you land on the
+ * problems, and search / filters / authoring are one click each.
+ */
+.lib-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lib-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  background: var(--cb-bg);
+  color: var(--cb-fg);
+}
+
+.lib-toggle {
+  font: inherit;
+  padding: 8px 14px;
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  background: var(--cb-panel-bg);
+  color: var(--cb-fg);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lib-toggle[aria-expanded='true'] {
+  border-color: var(--cb-accent);
+  color: var(--cb-accent);
+}
+
+.lib-toggle-count {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: var(--cb-accent);
+  color: var(--cb-accent-contrast);
+}
+
+.lib-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  background: var(--cb-panel-bg);
+}
+
+.lib-filter-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.lib-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lib-cap-value {
+  min-width: 2.5em;
+  color: var(--cb-fg-muted);
+}
+
+.lib-custom h3,
+.lib-corpus h3 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+.lib-new-problem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  background: var(--cb-panel-bg);
+  margin-bottom: 16px;
+}
+
+.lib-new-problem-head {
+  display: flex;
+  gap: 8px;
+}
+
+.lib-title-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lib-title-input,
+.lib-lang-select,
+.lib-code-input {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--cb-border);
+  border-radius: 6px;
+  background: var(--cb-bg);
+  color: var(--cb-fg);
+}
+
+.lib-code-input {
+  resize: vertical;
+  font-family: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+  min-height: 96px;
+}
+
+.lib-new-problem-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lib-validation {
+  flex: 1 1 auto;
+  font-size: 0.85rem;
+  color: var(--cb-danger);
+}
+
+.lib-validation-ok {
+  color: var(--cb-success);
+}
+
+.lib-save-problem {
+  font: inherit;
+  padding: 6px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--cb-accent);
+  background: var(--cb-accent);
+  color: var(--cb-accent-contrast);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.lib-save-problem:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lib-problem-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  background: var(--cb-panel-bg);
+}
+
+.lib-problem-card.is-custom {
+  border-color: var(--cb-accent-dim);
+}
+
+.lib-problem-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lib-problem-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-problem-meta {
+  font-size: 0.8rem;
+  color: var(--cb-fg-muted);
+}
+
+.lib-empty {
+  color: var(--cb-fg-faint);
+  margin: 0;
+}
+
+/* Bundled library section (shipped tracks; same card anatomy, own class so
+   e2e/tests can count uploads separately) */
+.lib-section-title {
+  margin: 18px 0 0;
+  font-size: 1rem;
+  color: var(--cb-fg-muted);
+}
+
+.lib-bundled-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.lib-bundled-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--cb-border);
+  border-radius: 8px;
+  background: var(--cb-panel-bg);
+}
+
+.lib-bundled-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lib-badge-edited {
+  color: var(--cb-warn, #ffd25e);
+  border-color: var(--cb-warn, #ffd25e);
+}

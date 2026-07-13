@@ -1,0 +1,12 @@
+{
+  "id": "js-dfs-recursive",
+  "lang": "javascript",
+  "topics": [
+    "graph",
+    "dfs",
+    "recursion"
+  ],
+  "difficulty": 3,
+  "title": "Recursive Depth-First Search",
+  "code": "function dfs(graph, start, visited = new Set()) {\n  if (visited.has(start)) return;\n  visited.add(start);\n  console.log(start);\n  for (const neighbor of graph[start] || []) {\n    if (!visited.has(neighbor)) {\n      dfs(graph, neighbor, visited);\n    }\n  }\n}"
+}

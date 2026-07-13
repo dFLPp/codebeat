@@ -1,0 +1,11 @@
+{
+  "id": "py-fibonacci-iterative",
+  "lang": "python",
+  "topics": [
+    "iteration",
+    "math"
+  ],
+  "difficulty": 1,
+  "title": "Iterative Fibonacci",
+  "code": "def fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n\n\nfor i in range(10):\n    print(fibonacci(i))"
+}

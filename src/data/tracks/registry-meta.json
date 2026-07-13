@@ -1,0 +1,536 @@
+[
+  {
+    "id": "8bit-dungeon-boss",
+    "bpm": 134,
+    "gridOffset": 0.02,
+    "grid": [
+      0,
+      0.2762,
+      0.4959,
+      0.7679
+    ],
+    "groove": "binary-4",
+    "grooveConfidence": 0.997,
+    "durationSec": 172.01,
+    "confidence": 0.899,
+    "easyNotes": 189,
+    "normalNotes": 346,
+    "hardNotes": 488
+  },
+  {
+    "id": "angevin-b",
+    "bpm": 120,
+    "gridOffset": 0.044,
+    "grid": [
+      0,
+      0.3216,
+      0.6718
+    ],
+    "groove": "ternary-3",
+    "grooveConfidence": 0.7773,
+    "durationSec": 129.36,
+    "confidence": 0.9069,
+    "easyNotes": 126,
+    "normalNotes": 249,
+    "hardNotes": 316
+  },
+  {
+    "id": "bit-quest",
+    "bpm": 200,
+    "gridOffset": 0.02,
+    "grid": [
+      0,
+      0.5102
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9421,
+    "durationSec": 192.05,
+    "confidence": 1,
+    "easyNotes": 217,
+    "normalNotes": 458,
+    "hardNotes": 616
+  },
+  {
+    "id": "carefree",
+    "bpm": 96,
+    "gridOffset": 0.04,
+    "grid": [
+      0,
+      0.4972
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8189,
+    "durationSec": 205.14,
+    "confidence": 0.9537,
+    "easyNotes": 158,
+    "normalNotes": 158,
+    "hardNotes": 237
+  },
+  {
+    "id": "cheery-monday",
+    "bpm": 102,
+    "gridOffset": 0.158,
+    "grid": [
+      0,
+      0.3317,
+      0.5,
+      0.8318
+    ],
+    "groove": "swing-4",
+    "grooveConfidence": 0.8858,
+    "durationSec": 80.22,
+    "confidence": 0.8814,
+    "easyNotes": 62,
+    "normalNotes": 125,
+    "hardNotes": 157
+  },
+  {
+    "id": "cipher",
+    "bpm": 150,
+    "gridOffset": 0.04,
+    "grid": [
+      0,
+      0.3282,
+      0.647
+    ],
+    "groove": "ternary-3",
+    "grooveConfidence": 0.8127,
+    "durationSec": 231.26,
+    "confidence": 0.7632,
+    "easyNotes": 178,
+    "normalNotes": 278,
+    "hardNotes": 390
+  },
+  {
+    "id": "cut-and-run",
+    "bpm": 107,
+    "gridOffset": 0.024,
+    "grid": [
+      0,
+      0.2887,
+      0.508,
+      0.7938
+    ],
+    "groove": "swing-4",
+    "grooveConfidence": 0.8567,
+    "durationSec": 214.83,
+    "confidence": 0.7147,
+    "easyNotes": 166,
+    "normalNotes": 332,
+    "hardNotes": 452
+  },
+  {
+    "id": "digital-lemonade",
+    "bpm": 120,
+    "gridOffset": 0.026,
+    "grid": [
+      0,
+      0.2688,
+      0.5101,
+      0.7626
+    ],
+    "groove": "binary-4",
+    "grooveConfidence": 0.9726,
+    "durationSec": 180.06,
+    "confidence": 0.9179,
+    "easyNotes": 175,
+    "normalNotes": 349,
+    "hardNotes": 483
+  },
+  {
+    "id": "disco-con-tutti",
+    "bpm": 115,
+    "gridOffset": 0.016,
+    "grid": [
+      0,
+      0.5229
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9482,
+    "durationSec": 236.35,
+    "confidence": 0.9977,
+    "easyNotes": 222,
+    "normalNotes": 445,
+    "hardNotes": 445
+  },
+  {
+    "id": "electrodoodle",
+    "bpm": 120,
+    "gridOffset": 0.04,
+    "grid": [
+      0,
+      0.2381,
+      0.4783,
+      0.7391
+    ],
+    "groove": "binary-4",
+    "grooveConfidence": 0.8888,
+    "durationSec": 166.06,
+    "confidence": 0.7559,
+    "easyNotes": 164,
+    "normalNotes": 316,
+    "hardNotes": 479
+  },
+  {
+    "id": "exhilarate",
+    "bpm": 170,
+    "gridOffset": 0.036,
+    "grid": [
+      0,
+      0.4896
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8935,
+    "durationSec": 145.48,
+    "confidence": 0.9979,
+    "easyNotes": 178,
+    "normalNotes": 268,
+    "hardNotes": 388
+  },
+  {
+    "id": "fluffing-a-duck",
+    "bpm": 122,
+    "gridOffset": 0.036,
+    "grid": [
+      0,
+      0.4962
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9701,
+    "durationSec": 67.37,
+    "confidence": 0.9924,
+    "easyNotes": 58,
+    "normalNotes": 117,
+    "hardNotes": 146
+  },
+  {
+    "id": "getting-it-done",
+    "bpm": 135,
+    "gridOffset": 0.018,
+    "grid": [
+      0,
+      0.5253
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.7868,
+    "durationSec": 209.84,
+    "confidence": 1,
+    "easyNotes": 220,
+    "normalNotes": 436,
+    "hardNotes": 554
+  },
+  {
+    "id": "gymnopedie-no-1",
+    "bpm": 77,
+    "gridOffset": 0.046,
+    "grid": [
+      0,
+      0.5
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8754,
+    "durationSec": 187.09,
+    "confidence": 0.9656,
+    "easyNotes": 106,
+    "normalNotes": 177,
+    "hardNotes": 222
+  },
+  {
+    "id": "latin-industries",
+    "bpm": 122,
+    "gridOffset": 0.022,
+    "grid": [
+      0,
+      0.25,
+      0.519,
+      0.7703
+    ],
+    "groove": "binary-4",
+    "grooveConfidence": 0.7682,
+    "durationSec": 200.72,
+    "confidence": 0.9002,
+    "easyNotes": 196,
+    "normalNotes": 376,
+    "hardNotes": 507
+  },
+  {
+    "id": "life-of-riley",
+    "bpm": 102,
+    "gridOffset": 0.034,
+    "grid": [
+      0,
+      0.5191
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8305,
+    "durationSec": 235.36,
+    "confidence": 0.9941,
+    "easyNotes": 190,
+    "normalNotes": 349,
+    "hardNotes": 492
+  },
+  {
+    "id": "maple-leaf-rag",
+    "bpm": 200,
+    "gridOffset": 0.038,
+    "grid": [
+      0,
+      0.5095
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9471,
+    "durationSec": 179.46,
+    "confidence": 1,
+    "easyNotes": 258,
+    "normalNotes": 379,
+    "hardNotes": 460
+  },
+  {
+    "id": "monkeys-spinning-monkeys",
+    "bpm": 144,
+    "gridOffset": 0.058,
+    "grid": [
+      0,
+      0.5097
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9337,
+    "durationSec": 125.07,
+    "confidence": 1,
+    "easyNotes": 130,
+    "normalNotes": 220,
+    "hardNotes": 351
+  },
+  {
+    "id": "ouroboros",
+    "bpm": 107,
+    "gridOffset": 0.026,
+    "grid": [
+      0,
+      0.2687,
+      0.5075,
+      0.7694
+    ],
+    "groove": "binary-4",
+    "grooveConfidence": 0.9453,
+    "durationSec": 161.57,
+    "confidence": 0.9559,
+    "easyNotes": 142,
+    "normalNotes": 284,
+    "hardNotes": 355
+  },
+  {
+    "id": "pamgaea",
+    "bpm": 188,
+    "gridOffset": 0.014,
+    "grid": [
+      0,
+      0.5378
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.7305,
+    "durationSec": 168.57,
+    "confidence": 1,
+    "easyNotes": 247,
+    "normalNotes": 309,
+    "hardNotes": 432
+  },
+  {
+    "id": "pixel-peeker-polka-faster",
+    "bpm": 72.5,
+    "gridOffset": 0.024,
+    "grid": [
+      0,
+      0.2528,
+      0.5058,
+      0.7609
+    ],
+    "groove": "binary-4",
+    "grooveConfidence": 0.9346,
+    "durationSec": 202,
+    "confidence": 0.9212,
+    "easyNotes": 119,
+    "normalNotes": 234,
+    "hardNotes": 353
+  },
+  {
+    "id": "robobozo",
+    "bpm": 95,
+    "gridOffset": 0.012,
+    "grid": [
+      0,
+      0.2875,
+      0.526,
+      0.7809
+    ],
+    "groove": "swing-4",
+    "grooveConfidence": 0.7316,
+    "durationSec": 205.95,
+    "confidence": 0.939,
+    "easyNotes": 158,
+    "normalNotes": 317,
+    "hardNotes": 476
+  },
+  {
+    "id": "salty-ditty",
+    "bpm": 60,
+    "gridOffset": 0.014,
+    "grid": [
+      0,
+      0.3503,
+      0.5151,
+      0.8506
+    ],
+    "groove": "swing-4",
+    "grooveConfidence": 0.98,
+    "durationSec": 128.05,
+    "confidence": 0.9807,
+    "easyNotes": 63,
+    "normalNotes": 126,
+    "hardNotes": 189
+  },
+  {
+    "id": "scheming-weasel-faster",
+    "bpm": 168,
+    "gridOffset": 0.038,
+    "grid": [
+      0,
+      0.5
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.7167,
+    "durationSec": 89.13,
+    "confidence": 0.9686,
+    "easyNotes": 113,
+    "normalNotes": 189,
+    "hardNotes": 204
+  },
+  {
+    "id": "sneaky-snitch",
+    "bpm": 87,
+    "gridOffset": 0.044,
+    "grid": [
+      0,
+      0.4959
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8704,
+    "durationSec": 136.62,
+    "confidence": 0.9722,
+    "easyNotes": 94,
+    "normalNotes": 189,
+    "hardNotes": 236
+  },
+  {
+    "id": "space-fighter-loop",
+    "bpm": 190,
+    "gridOffset": 0.032,
+    "grid": [
+      0,
+      0.4889
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8009,
+    "durationSec": 101.12,
+    "confidence": 0.9951,
+    "easyNotes": 115,
+    "normalNotes": 172,
+    "hardNotes": 219
+  },
+  {
+    "id": "spazzmatica-polka",
+    "bpm": 140,
+    "gridOffset": 0.028,
+    "grid": [
+      0,
+      0.5045
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9164,
+    "durationSec": 96.05,
+    "confidence": 1,
+    "easyNotes": 109,
+    "normalNotes": 218,
+    "hardNotes": 218
+  },
+  {
+    "id": "the-entertainer",
+    "bpm": 184,
+    "gridOffset": 0.022,
+    "grid": [
+      0,
+      0.5035
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.2968,
+    "durationSec": 193.38,
+    "confidence": 0.6204,
+    "easyNotes": 273,
+    "normalNotes": 396,
+    "hardNotes": 534
+  },
+  {
+    "id": "video-dungeon-crawl",
+    "bpm": 90,
+    "gridOffset": 0.012,
+    "grid": [
+      0,
+      0.5225
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9541,
+    "durationSec": 213.38,
+    "confidence": 1,
+    "easyNotes": 158,
+    "normalNotes": 237,
+    "hardNotes": 237
+  },
+  {
+    "id": "voltaic",
+    "bpm": 120,
+    "gridOffset": 0.054,
+    "grid": [
+      0,
+      0.4879
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.9661,
+    "durationSec": 196.08,
+    "confidence": 0.9982,
+    "easyNotes": 190,
+    "normalNotes": 357,
+    "hardNotes": 513
+  },
+  {
+    "id": "wallpaper",
+    "bpm": 186,
+    "gridOffset": 0.03,
+    "grid": [
+      0,
+      0.5264
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8985,
+    "durationSec": 220.06,
+    "confidence": 0.9926,
+    "easyNotes": 319,
+    "normalNotes": 479,
+    "hardNotes": 639
+  },
+  {
+    "id": "werq",
+    "bpm": 125,
+    "gridOffset": 0.016,
+    "grid": [
+      0,
+      0.5229
+    ],
+    "groove": "binary-2",
+    "grooveConfidence": 0.8649,
+    "durationSec": 162.3,
+    "confidence": 0.975,
+    "easyNotes": 160,
+    "normalNotes": 304,
+    "hardNotes": 386
+  }
+]

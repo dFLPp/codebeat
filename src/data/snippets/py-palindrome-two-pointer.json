@@ -1,0 +1,11 @@
+{
+  "id": "py-palindrome-two-pointer",
+  "lang": "python",
+  "topics": [
+    "two-pointers",
+    "strings"
+  ],
+  "difficulty": 1,
+  "title": "Palindrome Check (Two Pointer)",
+  "code": "def is_palindrome(s):\n    left, right = 0, len(s) - 1\n    while left < right:\n        if s[left] != s[right]:\n            return False\n        left += 1\n        right -= 1\n    return True"
+}

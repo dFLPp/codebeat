@@ -1,0 +1,11 @@
+{
+  "id": "cpp-two-pointer-dedupe",
+  "lang": "cpp",
+  "topics": [
+    "two-pointers",
+    "arrays"
+  ],
+  "difficulty": 3,
+  "title": "Remove Duplicates from Sorted Array",
+  "code": "int removeDuplicates(vector<int>& nums) {\n    if (nums.empty()) return 0;\n    int slow = 0;\n    for (int fast = 1; fast < nums.size(); fast++) {\n        if (nums[fast] != nums[slow]) {\n            slow++;\n            nums[slow] = nums[fast];\n        }\n    }\n    return slow + 1;\n}"
+}

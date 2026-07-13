@@ -1,0 +1,11 @@
+{
+  "id": "cpp-reverse-linked-list",
+  "lang": "cpp",
+  "topics": [
+    "linked-list",
+    "pointers"
+  ],
+  "difficulty": 3,
+  "title": "Reverse a Singly Linked List",
+  "code": "struct Node {\n    int data;\n    Node* next;\n};\n\nNode* reverseList(Node* head) {\n    Node* prev = nullptr;\n    Node* curr = head;\n    while (curr != nullptr) {\n        Node* next = curr->next;\n        curr->next = prev;\n        prev = curr;\n        curr = next;\n    }\n    return prev;\n}"
+}

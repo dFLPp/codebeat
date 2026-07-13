@@ -1,0 +1,11 @@
+{
+  "id": "cpp-bfs-adjacency",
+  "lang": "cpp",
+  "topics": [
+    "graph",
+    "bfs"
+  ],
+  "difficulty": 4,
+  "title": "Breadth-First Search (Adjacency List)",
+  "code": "vector<int> bfs(int start, vector<vector<int>>& adj) {\n    vector<int> dist(adj.size(), -1);\n    queue<int> q;\n    dist[start] = 0;\n    q.push(start);\n    while (!q.empty()) {\n        int u = q.front();\n        q.pop();\n        for (int v : adj[u]) {\n            if (dist[v] == -1) {\n                dist[v] = dist[u] + 1;\n                q.push(v);\n            }\n        }\n    }\n    return dist;\n}"
+}

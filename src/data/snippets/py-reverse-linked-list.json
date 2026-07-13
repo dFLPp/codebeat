@@ -1,0 +1,11 @@
+{
+  "id": "py-reverse-linked-list",
+  "lang": "python",
+  "topics": [
+    "linked-list",
+    "pointers"
+  ],
+  "difficulty": 2,
+  "title": "Reverse a Singly Linked List",
+  "code": "class Node:\n    def __init__(self, val, next=None):\n        self.val = val\n        self.next = next\n\ndef reverse(head):\n    prev = None\n    while head:\n        nxt = head.next\n        head.next = prev\n        prev = head\n        head = nxt\n    return prev"
+}

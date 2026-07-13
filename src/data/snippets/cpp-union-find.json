@@ -1,0 +1,11 @@
+{
+  "id": "cpp-union-find",
+  "lang": "cpp",
+  "topics": [
+    "union-find",
+    "graph"
+  ],
+  "difficulty": 5,
+  "title": "Disjoint Set Union (Path Compression + Union by Size)",
+  "code": "struct DSU {\n    vector<int> parent, size;\n    DSU(int n) : parent(n), size(n, 1) {\n        for (int i = 0; i < n; i++) parent[i] = i;\n    }\n    int find(int x) {\n        if (parent[x] != x) parent[x] = find(parent[x]);\n        return parent[x];\n    }\n    void unite(int a, int b) {\n        a = find(a);\n        b = find(b);\n        if (a == b) return;\n        if (size[a] < size[b]) swap(a, b);\n        parent[b] = a;\n        size[a] += size[b];\n    }\n};"
+}

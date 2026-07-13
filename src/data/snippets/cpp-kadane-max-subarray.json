@@ -1,0 +1,11 @@
+{
+  "id": "cpp-kadane-max-subarray",
+  "lang": "cpp",
+  "topics": [
+    "dynamic-programming",
+    "arrays"
+  ],
+  "difficulty": 4,
+  "title": "Kadane's Maximum Subarray Sum",
+  "code": "int maxSubArray(const vector<int>& nums) {\n    if (nums.empty()) {\n        throw invalid_argument(\"nums must not be empty\");\n    }\n    int maxSum = nums[0];\n    int curSum = nums[0];\n    for (size_t i = 1; i < nums.size(); i++) {\n        curSum = max(nums[i], curSum + nums[i]);\n        maxSum = max(maxSum, curSum);\n    }\n    return maxSum;\n}"
+}

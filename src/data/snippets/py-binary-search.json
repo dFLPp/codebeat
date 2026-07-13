@@ -1,0 +1,11 @@
+{
+  "id": "py-binary-search",
+  "lang": "python",
+  "topics": [
+    "binary-search",
+    "arrays"
+  ],
+  "difficulty": 1,
+  "title": "Binary Search",
+  "code": "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1"
+}

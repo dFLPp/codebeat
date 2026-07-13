@@ -1,0 +1,12 @@
+{
+  "id": "java-quicksort-partition",
+  "lang": "java",
+  "topics": [
+    "sorting",
+    "quicksort",
+    "recursion"
+  ],
+  "difficulty": 4,
+  "title": "Quicksort with Lomuto Partition",
+  "code": "static void quickSort(int[] arr, int lo, int hi) {\n    if (lo < hi) {\n        int p = partition(arr, lo, hi);\n        quickSort(arr, lo, p - 1);\n        quickSort(arr, p + 1, hi);\n    }\n}\n\nstatic int partition(int[] arr, int lo, int hi) {\n    int pivot = arr[hi];\n    int i = lo - 1;\n    for (int j = lo; j < hi; j++) {\n        if (arr[j] <= pivot) {\n            i++;\n            int tmp = arr[i];\n            arr[i] = arr[j];\n            arr[j] = tmp;\n        }\n    }\n    int tmp = arr[i + 1];\n    arr[i + 1] = arr[hi];\n    arr[hi] = tmp;\n    return i + 1;\n}"
+}

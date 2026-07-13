@@ -1,0 +1,11 @@
+{
+  "id": "py-merge-sorted-lists",
+  "lang": "python",
+  "topics": [
+    "merging",
+    "two-pointers"
+  ],
+  "difficulty": 2,
+  "title": "Merge Two Sorted Lists",
+  "code": "def merge_sorted_lists(list1, list2):\n    merged = []\n    index1 = 0\n    index2 = 0\n    while index1 < len(list1) and index2 < len(list2):\n        if list1[index1] <= list2[index2]:\n            merged.append(list1[index1])\n            index1 += 1\n        else:\n            merged.append(list2[index2])\n            index2 += 1\n    merged.extend(list1[index1:])\n    merged.extend(list2[index2:])\n    return merged"
+}

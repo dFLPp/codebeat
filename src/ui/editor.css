@@ -1,0 +1,40 @@
+.cb-ghost { opacity: var(--cb-ghost-opacity, 0.4); }
+.cb-miss {
+  color: var(--cb-miss, #f14c4c) !important;
+  text-decoration: underline wavy var(--cb-miss, #f14c4c);
+}
+.cb-miss-enter {
+  color: var(--cb-miss, #f14c4c) !important;
+  opacity: 0.85;
+}
+.cb-cursor {
+  background: var(--cb-cursor-bg, rgba(255, 255, 255, 0.22));
+  outline: 1px solid var(--cb-cursor-outline, rgba(255, 255, 255, 0.55));
+  border-radius: 2px;
+}
+.cb-cursor-eol { background: var(--cb-cursor-eol-bg, rgba(255, 255, 255, 0.08)); }
+.monaco-editor .cursors-layer { display: none; }
+
+/*
+ * Strike squash: the char the ball just hit dips and recovers. inline-block +
+ * transform is paint-only, so neighboring glyphs never move (the span keeps
+ * its layout box). Spiked against Monaco's span recycling; the overlay's
+ * impact ripple remains the primary strike signal if a recycle drops a frame.
+ */
+.cb-squash {
+  display: inline-block;
+  animation: cb-squash 150ms ease-out;
+  transform-origin: bottom center;
+}
+@keyframes cb-squash {
+  35% { transform: translateY(1px) scaleY(0.85); }
+  100% { transform: none; }
+}
+
+/*
+ * Monaco pops "Cannot edit in read-only editor" when a keypress reaches a
+ * focused read-only editor (e.g. after the player clicks the code). Game
+ * input rides the window listener — the message is pure noise over the
+ * play field.
+ */
+.monaco-editor .monaco-editor-overlaymessage { display: none !important; }

@@ -1,0 +1,11 @@
+{
+  "id": "java-hashmap-word-count",
+  "lang": "java",
+  "topics": [
+    "hashmap",
+    "strings"
+  ],
+  "difficulty": 2,
+  "title": "Word Frequency Count with HashMap",
+  "code": "public static Map<String, Integer> wordCount(String[] words) {\n    Map<String, Integer> freq = new HashMap<>();\n    for (String word : words) {\n        freq.put(word, freq.getOrDefault(word, 0) + 1);\n    }\n    return freq;\n}"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "py-char-frequency",
+  "lang": "python",
+  "topics": [
+    "hashmap",
+    "strings"
+  ],
+  "difficulty": 1,
+  "title": "Most Common Character (Frequency Count)",
+  "code": "def most_common_char(text):\n    freq = {}\n    for ch in text:\n        freq[ch] = freq.get(ch, 0) + 1\n    best_char = None\n    best_count = 0\n    for ch, count in freq.items():\n        if count > best_count:\n            best_char = ch\n            best_count = count\n    return best_char"
+}

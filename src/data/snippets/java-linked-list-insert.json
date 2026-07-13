@@ -1,0 +1,10 @@
+{
+  "id": "java-linked-list-insert",
+  "lang": "java",
+  "topics": [
+    "linked-list"
+  ],
+  "difficulty": 2,
+  "title": "Singly Linked List: Insert at Head and Tail",
+  "code": "class Node {\n    int data;\n    Node next;\n    Node(int data) {\n        this.data = data;\n    }\n}\n\nclass LinkedList {\n    Node head;\n    Node tail;\n\n    void insertAtHead(int data) {\n        Node node = new Node(data);\n        node.next = head;\n        head = node;\n        if (tail == null) {\n            tail = node;\n        }\n    }\n\n    void insertAtTail(int data) {\n        Node node = new Node(data);\n        if (tail == null) {\n            head = tail = node;\n        } else {\n            tail.next = node;\n            tail = node;\n        }\n    }\n}"
+}

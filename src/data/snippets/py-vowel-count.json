@@ -1,0 +1,11 @@
+{
+  "id": "py-vowel-count",
+  "lang": "python",
+  "topics": [
+    "strings",
+    "counting"
+  ],
+  "difficulty": 1,
+  "title": "Count vowels",
+  "code": "def count_vowels(text):\n    total = 0\n    for ch in text:\n        if ch in \"aeiou\":\n            total += 1\n    return total"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cpp-stack-vector",
+  "lang": "cpp",
+  "topics": [
+    "stack",
+    "data-structures"
+  ],
+  "difficulty": 3,
+  "title": "Stack via std::vector Wrapper",
+  "code": "#include <vector>\n\nstruct Stack {\n    std::vector<int> data;\n\n    void push(int x) {\n        data.push_back(x);\n    }\n\n    void pop() {\n        data.pop_back();\n    }\n\n    int top() {\n        return data.back();\n    }\n\n    bool empty() {\n        return data.empty();\n    }\n};"
+}

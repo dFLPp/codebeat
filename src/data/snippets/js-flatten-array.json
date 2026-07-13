@@ -1,0 +1,11 @@
+{
+  "id": "js-flatten-array",
+  "lang": "javascript",
+  "topics": [
+    "recursion",
+    "arrays"
+  ],
+  "difficulty": 2,
+  "title": "Recursive Array Flatten",
+  "code": "function flatten(arr) {\n  return arr.reduce((flat, item) => {\n    if (Array.isArray(item)) {\n      return flat.concat(flatten(item));\n    }\n    return flat.concat(item);\n  }, []);\n}"
+}

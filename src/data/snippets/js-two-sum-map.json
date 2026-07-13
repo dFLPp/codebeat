@@ -1,0 +1,11 @@
+{
+  "id": "js-two-sum-map",
+  "lang": "javascript",
+  "topics": [
+    "hashmap",
+    "arrays"
+  ],
+  "difficulty": 2,
+  "title": "Two Sum (Hash Map)",
+  "code": "function twoSum(nums, target) {\n  const map = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const complement = target - nums[i];\n    if (map.has(complement)) {\n      return [map.get(complement), i];\n    }\n    map.set(nums[i], i);\n  }\n  return null;\n}"
+}

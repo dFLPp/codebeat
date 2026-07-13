@@ -1,0 +1,11 @@
+{
+  "id": "js-bst-insert",
+  "lang": "javascript",
+  "topics": [
+    "tree",
+    "bst"
+  ],
+  "difficulty": 3,
+  "title": "Binary Search Tree Iterative Insert",
+  "code": "class Node {\n  constructor(val) {\n    this.val = val;\n    this.left = null;\n    this.right = null;\n  }\n}\n\nfunction insert(root, val) {\n  const node = new Node(val);\n  if (!root) return node;\n  let cur = root;\n  while (true) {\n    if (val < cur.val) {\n      if (!cur.left) {\n        cur.left = node;\n        return root;\n      }\n      cur = cur.left;\n    } else if (val > cur.val) {\n      if (!cur.right) {\n        cur.right = node;\n        return root;\n      }\n      cur = cur.right;\n    } else {\n      return root;\n    }\n  }\n}"
+}

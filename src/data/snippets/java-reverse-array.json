@@ -1,0 +1,11 @@
+{
+  "id": "java-reverse-array",
+  "lang": "java",
+  "topics": [
+    "arrays",
+    "two-pointers"
+  ],
+  "difficulty": 2,
+  "title": "Reverse Array In-Place (Two Pointers)",
+  "code": "public class ArrayReverser {\n    public static void reverse(int[] arr) {\n        int left = 0;\n        int right = arr.length - 1;\n        while (left < right) {\n            swap(arr, left, right);\n            left++;\n            right--;\n        }\n    }\n\n    private static void swap(int[] arr, int i, int j) {\n        int temp = arr[i];\n        arr[i] = arr[j];\n        arr[j] = temp;\n    }\n}"
+}

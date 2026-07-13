@@ -1,0 +1,14 @@
+.cb-overlay {
+  position: absolute;
+  inset: 0;
+  /*
+   * Canvas is a REPLACED element: `inset: 0` alone does NOT stretch it — it
+   * renders at its intrinsic (attribute) size, which is container × dpr for
+   * the HiDPI backing store. Without these two lines the whole overlay draws
+   * scaled by devicePixelRatio from the top-left on any zoomed/HiDPI display.
+   */
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}

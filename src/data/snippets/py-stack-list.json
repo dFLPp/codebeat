@@ -1,0 +1,11 @@
+{
+  "id": "py-stack-list",
+  "lang": "python",
+  "topics": [
+    "stack",
+    "data-structures"
+  ],
+  "difficulty": 1,
+  "title": "Stack (List-Backed)",
+  "code": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        return self.items.pop()\n\n    def peek(self):\n        return self.items[-1]\n\n    def is_empty(self):\n        return len(self.items) == 0"
+}

@@ -1,0 +1,41 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+
+# Secrets and machine-local config — nothing here is ever committed.
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Vite / editor cruft
+dist-ssr
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Playwright
+playwright-report/
+test-results/
+
+# Agent / assistant scratch state (machine-local; leaks absolute paths)
+.superpowers/
+.claude/
+.codex/
+AGENTS.local.md
+CLAUDE.local.md
+
+# Local research dataset: COPYRIGHTED AUDIO. Never commit, never publish.
+osu-beatmaps/
+
+# Personal music you add to the library lives in IndexedDB, not on disk — but
+# if you ever drop working audio in the repo, keep it out of the history. Only
+# the CC BY tracks in public/tracks/ are redistributable (see CREDITS.md).
+/audio/
+/samples/
+*.wav
+*.flac
+*.m4a
+!public/tracks/*.mp3

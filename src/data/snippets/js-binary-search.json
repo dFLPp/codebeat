@@ -1,0 +1,8 @@
+{
+  "id": "js-binary-search",
+  "lang": "javascript",
+  "topics": ["binary-search", "algorithms"],
+  "difficulty": 2,
+  "title": "Binary search",
+  "code": "function binarySearch(arr, target) {\n    let lo = 0;\n    let hi = arr.length - 1;\n    while (lo <= hi) {\n        const mid = (lo + hi) >> 1;\n        if (arr[mid] === target) return mid;\n        if (arr[mid] < target) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}"
+}
