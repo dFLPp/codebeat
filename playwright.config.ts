@@ -1,7 +1,8 @@
 import { defineConfig } from '@playwright/test';
 
+const host = '127.0.0.1';
 const port = process.env.PLAYWRIGHT_PORT ?? '4173';
-const baseURL = `http://127.0.0.1:${port}`;
+const baseURL = `http://${host}:${port}`;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -15,7 +16,7 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: `pnpm build && pnpm preview --port ${port} --strictPort`,
+    command: `pnpm build && pnpm preview --host ${host} --port ${port} --strictPort`,
     url: baseURL,
     // Reusing an arbitrary server can silently run this suite against a
     // different Vite project that happens to occupy the same port.
