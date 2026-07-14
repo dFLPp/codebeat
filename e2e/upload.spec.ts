@@ -147,17 +147,19 @@ test.describe.serial('library gameplay integration', () => {
 
     // Play from the card: with no custom problems yet, even the smallest
     // corpus problem needs more keys than this ~40-note chart has. The
-    // coverage contract forbids looping, so selection must refuse — the
-    // notice appears and NO game starts.
+    // coverage contract forbids looping, so the problem picker must explain
+    // the refusal in place and NO game starts.
     await page.getByRole('button', { name: `Play ${FILE_NAME}` }).click();
-    const notice = page.locator('.app-notice');
-    await expect(notice).toBeVisible({ timeout: GAME_BOOT_TIMEOUT_MS });
-    await expect(notice).toContainText(/too short for every\s+problem/);
+    const picker = page.getByRole('dialog', { name: 'Pick a problem' });
+    await expect(picker).toBeVisible({ timeout: GAME_BOOT_TIMEOUT_MS });
+    await expect(picker.getByRole('alert')).toContainText(
+      /too short for every\s+problem/,
+    );
     await expect(page.locator('canvas.cb-overlay')).toHaveCount(0);
-    // Still in the library, ready to act on the advice.
+    // Cancel returns to the library, ready to act on the advice.
+    await picker.getByRole('button', { name: 'Cancel' }).click();
+    await expect(picker).toHaveCount(0);
     await expect(page.locator('.lib-track-card')).toHaveCount(1);
-    await notice.getByRole('button', { name: 'dismiss' }).click();
-    await expect(notice).toHaveCount(0);
   });
 
   test('chart editor: opens from the library card, drops markers, lists timecodes', async () => {

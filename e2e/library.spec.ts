@@ -85,7 +85,7 @@ test.describe.serial('library', () => {
     await openLibrary(page);
 
     // Onboarding empty state.
-    await expect(page.getByText('Add your first track')).toBeVisible();
+    await expect(page.getByText('Add a new track', { exact: true })).toBeVisible();
     await expect(page.locator('.lib-track-card')).toHaveCount(0);
 
     await page.locator('.lib-file-input').setInputFiles({

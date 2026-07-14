@@ -32,9 +32,9 @@ async function startGame(page: Page): Promise<void> {
 test('menu renders the bundled track and privacy details', async ({ page }) => {
   await page.goto('/');
 
-  await expect(
-    page.getByText('Your audio never leaves your device.', { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator('.menu-footnote')).toContainText(
+    'Your audio never leaves your device.',
+  );
   await page.getByRole('button', { name: 'Play', exact: true }).click(); // Home -> Play menu
   await expect(page.getByText('Kevin MacLeod', { exact: false })).toBeVisible();
 
